@@ -1069,6 +1069,95 @@ details.pp[open]>summary::after{transform:rotate(-135deg);top:28px}
 .nb-b{white-space:pre-wrap;font-size:14px;color:#334155;margin-top:4px;line-height:1.55;overflow-wrap:anywhere}.nb-empty{color:#64748B;text-align:center;padding:20px}
 .nb-out{align-self:center;color:#64748B}
 #app-toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:#0F172A;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:1100;max-width:90vw;text-align:center;pointer-events:none}#app-toast.on{opacity:1;transform:translateX(-50%)}
+</style><style id="mobcss">.mtop,.mtab{display:none}
+@media(max-width:760px){
+ body.is-m{background:#F4F5F9;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ body.is-m .side{display:none!important}
+ body.is-m .app{display:block!important}
+ body.is-m .main{padding:0!important;margin:0!important;min-height:0}
+ body.is-m main.page{padding:14px 14px 22px!important;max-width:none}
+ body.is-m #bell{display:none!important}
+ body.is-m footer,body.is-m .foot{display:none!important}
+ /* top bar */
+ .mtop{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:800;height:58px;padding:0 12px calc(0px);padding-top:env(safe-area-inset-top);background:rgba(255,255,255,.88);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid rgba(15,23,42,.06)}
+ .mt-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+ .mt-t b{font-size:18px;font-weight:800;color:#0F172A;letter-spacing:-.2px}
+ .mt-t small{font-size:12.5px;color:#64748B;font-weight:600;margin-top:2px}
+ .mt-back{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,#fff);transform:scaleX(-1)}
+ .mt-logo{width:36px;height:36px;border-radius:11px;background:#1F3A8A;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:8px;flex:none}
+ .mt-logo i{border-radius:50%}.mt-logo i:nth-child(1){background:#FBBF24}.mt-logo i:nth-child(2){background:#34D399}.mt-logo i:nth-child(3){background:#F472B6}.mt-logo i:nth-child(4){background:#60A5FA}
+ .mt-bell{position:relative;width:42px;height:42px;border:0;border-radius:13px;background:#F1F5F9;color:#0F172A;display:grid;place-items:center;cursor:pointer}
+ .mt-bell i{position:absolute;top:4px;left:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#EF4444;color:#fff;font:800 11px/18px inherit;font-style:normal;text-align:center;box-shadow:0 0 0 2px #fff}
+ /* bottom tabs */
+ .mtab{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:850;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid rgba(15,23,42,.07);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .mtab a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#64748B;padding:2px 0;-webkit-tap-highlight-color:transparent}
+ .mtb-i{position:relative;width:54px;height:32px;border-radius:16px;display:grid;place-items:center;transition:background .2s,color .2s}
+ .mtb-i em{position:absolute;top:3px;left:12px;width:8px;height:8px;border-radius:50%;background:#EF4444;box-shadow:0 0 0 2px #fff}
+ .mtb-l{font-size:11.5px;font-weight:700;letter-spacing:-.1px}
+ .mtab a.on{color:var(--acc)}
+ .mtab a.on .mtb-i{background:color-mix(in srgb,var(--acc) 14%,#fff)}
+ .mtab a.on .mtb-l{font-weight:800}
+ /* home */
+ .mhome{display:flex;flex-direction:column;gap:14px}
+ .mh-hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px 20px;color:#fff;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 14px 30px -14px rgba(31,58,138,.55)}
+ .mh-sky{position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,#1F3A8A,#3B5BDB 55%,#6D5BD0)}
+ .mh-sky.morning{background:radial-gradient(circle at 12% 24%,rgba(255,214,102,.9) 0 34px,rgba(255,214,102,.25) 35px 70px,transparent 71px),linear-gradient(135deg,#1F3A8A,#3B5BDB 55%,#F08C5A)}
+ .mh-sky.day{background:radial-gradient(circle at 12% 26%,rgba(255,236,153,.95) 0 30px,rgba(255,236,153,.22) 31px 66px,transparent 67px),linear-gradient(135deg,#1E40AF,#2563EB 55%,#38BDF8)}
+ .mh-sky.night{background:radial-gradient(circle at 14% 26%,#F8FAFC 0 18px,transparent 19px),radial-gradient(circle at 10% 23%,#1E1B4B 0 18px,transparent 19px),radial-gradient(1px 1px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 62% 40%,#fff 50%,transparent 51%),linear-gradient(135deg,#0F172A,#1E1B4B 60%,#4C1D95)}
+ .mh-hero>:not(.mh-sky){position:relative;z-index:1}
+ body.is-m section.mh-hero{background:none;border:0;margin:0}
+ .mh-d{margin:0;font-size:13px;font-weight:700;opacity:.85}
+ .mh-hero h1{margin:4px 0 2px;font-size:27px;font-weight:900;letter-spacing:-.4px;color:#fff}
+ .mh-s{margin:0;font-size:15px;font-weight:600;opacity:.92}
+ .mcard{background:#fff;border-radius:22px;padding:16px 14px 12px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -16px rgba(15,23,42,.18)}
+ .mc-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 6px}
+ .mc-h h2{margin:0;font-size:17px;font-weight:800;color:#0F172A}
+ .mc-more{font-size:13.5px;font-weight:700;color:#1F3A8A;text-decoration:none}
+ .mh-focus .tm-row{--k:#C2416B;padding:11px 4px}
+ .mh-focus .tm-acts .tm-ic:not(.on){display:none}
+ .mh-focus .tm-quick{margin-top:8px}
+ .mh-empty{display:flex;gap:12px;align-items:center;padding:10px 6px 12px}
+ .mh-empty span{font-size:30px}.mh-empty b{display:block;font-size:16px;color:#0F172A}.mh-empty small{display:block;color:#64748B;font-size:13.5px;margin-top:2px}
+ .mh-line{list-style:none;margin:0;padding:0 4px;display:flex;flex-direction:column}
+ .mh-line li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #F1F5F9}
+ .mh-line li:first-child{border-top:0}
+ .mh-line time{flex:none;width:62px;border-radius:14px;padding:6px 0;text-align:center;background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c);font-weight:900;font-size:16px;line-height:1.1}
+ .mh-line time small{display:block;font-size:11px;font-weight:700;opacity:.85}
+ .mh-line b{display:block;font-size:15px;color:#0F172A}.mh-line span{font-size:13.5px;color:#64748B}
+ .mh-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .mtile{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:22px;text-decoration:none;color:#0F172A;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -16px rgba(15,23,42,.18);min-height:126px}
+ .mtile::after{content:"";position:absolute;inset:auto -30px -40px auto;width:110px;height:110px;border-radius:50%;background:color-mix(in srgb,var(--acc) 9%,transparent)}
+ .mti-i{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;background:var(--acc);margin-bottom:8px;box-shadow:0 6px 14px -6px var(--acc)}
+ .mti-n{font-size:13px;font-weight:700;color:#64748B}
+ .mti-s{font-size:18px;font-weight:900;letter-spacing:-.3px;color:#0F172A}.mti-s.warn{color:#DC2626}
+ .mtile small{font-size:12.5px;color:#64748B;line-height:1.35;position:relative;z-index:1}
+ .mh-in .item{padding:10px 4px}
+ /* agent pages */
+ body.is-m main.page:not(.mhome){display:flex;flex-direction:column}
+ body.is-m main.page>header{order:1;margin-top:0!important}
+ body.is-m main.page>.tabs{order:2;position:sticky;top:58px;z-index:700;margin:12px -14px 0!important;padding:8px 14px!important;background:rgba(244,245,249,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;scrollbar-width:none}
+ body.is-m main.page>.tabs::-webkit-scrollbar{display:none}
+ body.is-m main.page>.tabs>*{flex:none!important;white-space:nowrap}
+ body.is-m main.page>*:not(header):not(.tabs):not(section.focus){order:3}
+ body.is-m main.page>section.focus{order:9;margin-top:18px!important;opacity:.95}
+ body.is-m .meta2{display:none!important}
+ body.is-m header.hx,body.is-m header.cx,body.is-m header.mx,body.is-m header.tmx{border-radius:24px!important}
+ body.is-m .cx-tags{display:none!important}
+ body.is-m .hx .mu{padding:14px!important}
+ body.is-m .page.hoops .hx-kpis,body.is-m .page.career .cx-kpis{gap:8px!important}
+ body.is-m .hx .hx-kpis{display:none!important}
+ body.is-m .hx .mu .crest,body.is-m .hx .mu .crest img,body.is-m .hx .mu-team img,body.is-m .hx .mu-team .crest>*{width:58px!important;height:58px!important}
+ body.is-m .hx .mu-team b{font-size:13.5px!important;line-height:1.25}
+ body.is-m .hx .mu-vs{font-size:30px!important}
+ body.is-m .hx .mu-info{gap:6px!important;margin-top:10px!important}
+ body.is-m .hx .mu-info span{font-size:13.5px!important;padding:7px 10px!important}
+ body.is-m .hx .cdn{display:none!important}
+ body.is-m .hx .mu-foot{margin-top:10px!important}
+ body.is-m .hx .mu-btn{width:100%;justify-content:center}
+ body.is-m .hx-brand .crest,body.is-m .hx-brand .crest img{width:52px!important;height:52px!important}
+ body.is-m .hx h1{font-size:23px!important}
+ body.is-m .tm-hint{display:none!important}
+}
 </style></head><body><div id="app"></div>
 <script type="application/json" id="state">null</script>
 <script id="main">{
@@ -2022,7 +2111,7 @@ const ci=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="no
 const cHue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const cAv=(co,sz)=>{const w=String(co||'?').replace(/[^A-Za-z֐-׿ ]/g,'').trim().split(/\s+/);const t=((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase();const h=cHue(co);return `<span class="cav" style="--h:${h};${sz?'width:'+sz+'px;height:'+sz+'px':''}">${esc(t)}</span>`};
 function cRing(f){const v=Math.max(0,Math.min(5,+f||0)),r=19,c=2*Math.PI*r;return `<span class="cring f${v}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="5"/><circle cx="24" cy="24" r="${r}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c*v/5).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 24 24)"/></svg><b>${v||'—'}</b></span>`}
-function cNextRun(){const days=[0,2,4];for(let i=0;i<8;i++){const d=addDays(TODAY,i),w=new Date(d+'T12:00:00').getDay();if(days.includes(w)){if(i===0&&new Date().getHours()*60+new Date().getMinutes()>6*60+52)continue;return relDay(d)+' · 06:52'}}return '—'}
+function cNextRun(){const days=[0,2,4];for(let i=0;i<8;i++){const d=addDays(TODAY,i),w=new Date(d+'T12:00:00').getDay();if(days.includes(w)){if(i===0&&new Date().getHours()*60+new Date().getMinutes()>6*60+31)continue;return relDay(d)+' · 06:31'}}return '—'}
 function cJobs(a){return a.inbox.filter(i=>i.kind==='משרה'&&!i.read).sort((p,q)=>(+q.fit||0)-(+p.fit||0)||String(q.d).localeCompare(String(p.d)))}
 function cHero(a,meta){
  const x=X(a), nw=cJobs(a), top=nw.filter(i=>+i.fit>=5).length, act=x.jobs.filter(j=>!['נדחתה','לא רלוונטית'].includes(j.st)).length, iv=x.jobs.filter(j=>j.st==='ראיון').length;
@@ -2048,7 +2137,7 @@ function cSkills(){
 }
 function cMix(nw){const c=[5,4,3].map(f=>nw.filter(i=>+i.fit===f).length), t=Math.max(1,c[0]+c[1]+c[2]);return `<div class="mix">${[5,4,3].map((f,k)=>`<span class="m${f}" style="flex:${Math.max(c[k],.0001)}"></span>`).join('')}</div><div class="mixl">${[5,4,3].map((f,k)=>`<span><i class="m${f}"></i>התאמה ${f}: <b>${c[k]}</b></span>`).join('')}</div>`}
 function cNews(x){const N=[...x.notes].slice(-4).reverse();return `<section class="panel cpanel"><div class="csec">${ci('news')}<h2>דופק השוק</h2></div>${N.length?`<div class="cn">${N.map(n=>`<a class="cni" ${/^https:\/\//.test(n.url||'')?`href="${esc(n.url)}" target="_blank" rel="noopener"`:''}><span class="tp">${esc(n.topic||'כללי')}</span><b>${esc(n.title)}</b><span>${esc(n.txt||'')}</span></a>`).join('')}</div>`:'<p class="empty">הסיכום השבועי הראשון יגיע ביום ראשון ב-07:05.</p>'}</section>`}
-function cSched(){return `<section class="panel cpanel"><div class="csec">${ci('clock')}<h2>הסוכן עובד בשבילך</h2></div><ul class="cs"><li><b>א׳ ג׳ ה׳ · 06:52</b><span>חיפוש משרות חדשות. על התאמה 5 – התראה מיידית לטלפון</span></li><li><b>א׳ · 07:05</b><span>סיכום חדשות: Oracle Fusion AI, NetSuite AI, FDE ו-PMO</span></li><li><b>כל בוקר · 07:24</b><span>משרות חדשות ובמעקב בעדכון הבוקר</span></li></ul></section>`}
+function cSched(){return `<section class="panel cpanel"><div class="csec">${ci('clock')}<h2>הסוכן עובד בשבילך</h2></div><ul class="cs"><li><b>א׳ ג׳ ה׳ · 06:31</b><span>חיפוש משרות חדשות. על התאמה 5 – התראה מיידית לטלפון</span></li><li><b>א׳ · 07:05</b><span>סיכום חדשות: Oracle Fusion AI, NetSuite AI, FDE ו-PMO</span></li><li><b>כל בוקר · 07:24</b><span>משרות חדשות ובמעקב בעדכון הבוקר</span></li></ul></section>`}
 function cDash(a){
  const x=X(a), nw=cJobs(a), top=nw[0], rest=nw.slice(1);
  const anim=!window.__cAnim;window.__cAnim=1;
@@ -2517,6 +2606,96 @@ addEventListener('submit',e=>{const f=e.target.closest&&e.target.closest('form[d
 CFG.ttasks.fields.splice(2,0,{k:'time',l:'שעה',t:'time'});
 
 const __renderT=render;render=function(){const r=__renderT.apply(this,arguments);try{const t=document.querySelector('.tabs [aria-selected=true]');if(t){const p=t.parentElement,tr=t.getBoundingClientRect(),pr=p.getBoundingClientRect();p.scrollBy({left:(tr.left+tr.width/2)-(pr.left+pr.width/2)})}}catch(e){}return r};
+/* ===== Mobile app shell (v1): top bar, bottom tabs, focused home ===== */
+const MQ=window.matchMedia('(max-width:760px)');
+const isM=()=>MQ.matches;
+const MACC={home:'#1F3A8A',time:'#C2416B',hoops:'#E8590C',career:'#6B3FD4',money:'#0B8A78'};
+const MIC={
+ home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
+ time:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ hoops:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17M6 6c2.8 2.3 2.8 9.7 0 12M18 6c-2.8 2.3-2.8 9.7 0 12"/>',
+ career:'<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 13h17"/>',
+ money:'<rect x="3" y="6.5" width="18" height="12" rx="2.5"/><path d="M16.5 12.5h.01M3 10h13.5a2.5 2.5 0 0 1 0 5H3"/>',
+ bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+ chev:'<path d="m14 6-6 6 6 6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>'
+};
+const mic=(n,s=24,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MIC[n]||''}</svg>`;
+const MTABS=[['home','היום'],['time','משימות'],['hoops','כדורסל'],['career','קריירה'],['money','כסף']];
+function mKey(){const r=route();if(r.startsWith('agent-'))return r.slice(6);return 'home'}
+const HEB_D=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],HEB_M=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+function mDateLine(){const d=new Date();return `יום ${HEB_D[d.getDay()]} · ${d.getDate()} ב${HEB_M[d.getMonth()]}`}
+function mTop(){
+ const k=mKey(),a=k!=='home'?getA(k):null,acc=MACC[k]||MACC.home;
+ const unread=S.agents.reduce((s,x)=>s+x.inbox.filter(i=>!i.read).length,0);
+ const title=k==='home'?'הסוכנים שלי':a?esc(MTABS.find(t=>t[0]===k)?.[1]||a.name):'הסוכנים שלי';
+ const back=k!=='home'?`<a class="mt-back" href="#home" aria-label="חזרה למסך הבית">${mic('chev',22,2.4)}</a>`:`<span class="mt-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>`;
+ return `<header class="mtop" style="--acc:${acc}">${back}<div class="mt-t"><b>${title}</b>${k==='home'?`<small>${mDateLine()}</small>`:''}</div><button class="mt-bell" data-mbell aria-label="הודעות מהסוכנים">${mic('bell',22)}${unread?`<i>${unread>9?'9+':unread}</i>`:''}</button></header>`;
+}
+function mTabs(){
+ const k=mKey();
+ return `<nav class="mtab" aria-label="ניווט ראשי">${MTABS.map(([id,l])=>{const a=id!=='home'?getA(id):null,u=a?a.inbox.filter(i=>!i.read).length:0;
+  return `<a href="#${id==='home'?'home':'agent-'+id}" class="${k===id?'on':''}" style="--acc:${MACC[id]}" ${k===id?'aria-current="page"':''}><span class="mtb-i">${mic(id,23,k===id?2.2:1.9)}${u?'<em></em>':''}</span><span class="mtb-l">${l}</span></a>`}).join('')}</nav>`;
+}
+function mTile(id,stat,sub,warn){
+ return `<a class="mtile" href="#agent-${id}" style="--acc:${MACC[id]}"><span class="mti-i">${mic(id,22,2)}</span><span class="mti-n">${esc(MTABS.find(t=>t[0]===id)[1])}</span><b class="mti-s ${warn?'warn':''}">${stat}</b><small>${sub}</small></a>`;
+}
+function mhome(){
+ const tA=getA('time'),hA=getA('hoops'),cA=getA('career'),mA=getA('money');
+ const h=new Date().getHours();
+ let focusL=[],auto=true,open=[],tmr=0,late=0,doneToday=0;
+ if(tA){const F=tFocus(tA);focusL=F.L;auto=F.auto;const x=TX(tA);open=x.ttasks.filter(t=>t.st!=='הושלם');late=open.filter(t=>t.due&&t.due<TODAY).length;tmr=open.filter(t=>t.due===addDays(TODAY,1)).length;doneToday=x.ttasks.filter(t=>t.st==='הושלם'&&t.doneAt===TODAY).length}
+ const todayOpen=open.filter(t=>t.due&&t.due<=TODAY);
+ const ev=hA?events(hA,7):[];
+ const nextG=hA?hNext(X(hA)):null;
+ const dTo=g=>{if(!g)return '';const n=Math.round((new Date(g.date+'T00:00')-new Date(TODAY+'T00:00'))/864e5);return n<=0?'היום':n===1?'מחר':'עוד '+n+' ימים'};
+ /* timeline: timed tasks today + hoops events next 3 days */
+ const tl=[];
+ todayOpen.filter(t=>t.time).forEach(t=>tl.push({d:TODAY,t:t.time,k:'משימה',x:t.t,c:MACC.time}));
+ ev.filter(e=>e.date<=addDays(TODAY,2)).forEach(e=>tl.push({d:e.date,t:e.time,k:e.kind,x:e.opp?'מול '+e.opp:(e.place||''),c:MACC.hoops}));
+ tl.sort((p,q)=>(p.d+p.t).localeCompare(q.d+q.t));
+ const sum=todayOpen.length?`${todayOpen.length} משימות להיום${late?` · ${late} באיחור`:''}`:doneToday?`סגרת היום ${doneToday} – כל הכבוד`:'אין משימות פתוחות להיום';
+ /* stats */
+ const cx=cA?X(cA):null,newJobs=cA?cA.inbox.filter(i=>i.kind==='משרה'&&!i.read).length:0,track=cA?activeJobs(cA).length:0,top5=cA?cA.inbox.filter(i=>i.kind==='משרה'&&!i.read&&String(i.fit)==='5').length:0;
+ const mx=mA?MX(mA):null,flags=mx?mx.flags.filter(f=>f.st==='פתוח').length:0,tips=mx?mx.tips.filter(t=>t.st==='חדש').length:0;
+ const lastM=mx&&mx.months.length?[...mx.months].sort((p,q)=>String(q.m).localeCompare(String(p.m)))[0]:null;
+ const inbox=S.agents.flatMap(a=>a.inbox.filter(i=>!i.read).map(i=>({i,a}))).slice(0,3);
+ return `<main class="page mhome">
+ <section class="mh-hero"><div class="mh-sky ${h<6||h>=19?'night':h<12?'morning':'day'}"></div>
+  <p class="mh-d">${mDateLine()}</p><h1>${greet()}, תומר</h1><p class="mh-s">${sum}</p></section>
+ <section class="mcard mh-focus"><div class="mc-h"><h2>${auto?'מה על הפרק היום':'המיקוד שלך היום'}</h2>${tA?`<a href="#agent-time" class="mc-more">הכל</a>`:''}</div>
+  ${focusL.length?`<ul class="tm-list mh-tl">${focusL.map(t=>tRow(t,tA,{snooze:false})).join('')}</ul>`:`<div class="mh-empty"><span>☀️</span><div><b>אין משימות להיום</b><small>${tmr?`מחר מחכות ${tmr} – הן יופיעו כאן מחר בבוקר`:'אפשר לנשום. או להוסיף משהו למטה'}</small></div></div>`}
+  ${tA?tQuick(tA).replace(/<p class="tm-hint">[\s\S]*?<\/p>/,''):''}
+ </section>
+ ${tl.length?`<section class="mcard"><div class="mc-h"><h2>בהמשך</h2></div><ol class="mh-line">${tl.slice(0,4).map(e=>`<li style="--c:${e.c}"><time>${esc(e.t)||'—'}<small>${e.d===TODAY?'היום':relDay(e.d)}</small></time><div><b>${esc(e.k)}</b><span>${esc(e.x)}</span></div></li>`).join('')}</ol></section>`:''}
+ <section class="mh-grid" aria-label="הסוכנים">
+  ${tA?mTile('time',todayOpen.length?todayOpen.length+' להיום':'יום נקי',late?`${late} באיחור`:tmr?`${tmr} מחר`:'הכל מסודר',late>0):''}
+  ${hA?mTile('hoops',nextG?dTo(nextG):'אין משחקים',nextG?`מול ${esc(nextG.opp)}${nextG.time?' · '+esc(nextG.time):''}`:'לו״ז ואימונים'):''}
+  ${cA?mTile('career',newJobs?newJobs+' משרות חדשות':track+' במעקב',top5?`🔔 ${top5} בהתאמה 5`:'חיפוש 3 פעמים בשבוע'):''}
+  ${mA?mTile('money',flags?flags+' לבדיקה':lastM?nis((+lastM.inc||0)-(+lastM.exp||0)):'—',flags?'חיובים מחכים לך':lastM?'נשאר בחודש האחרון':tips?tips+' רעיונות לחיסכון':'סיכום חודשי ב-12',flags>0):''}
+ </section>
+ ${inbox.length?`<section class="mcard"><div class="mc-h"><h2>חדש מהסוכנים</h2></div><ul class="list mh-in">${inbox.map(x=>inboxLi(x.i,x.a,true)).join('')}</ul></section>`:''}
+ </main>`;
+}
+/* hook into render */
+const __renderMob=render;
+render=function(){
+ const r=__renderMob.apply(this,arguments);
+ try{
+  document.body.classList.toggle('is-m',isM());
+  const app=$('#app');if(!app)return r;
+  if(isM()){
+   const k=mKey();document.body.dataset.mk=k;
+   if(route()==='home'||route()===''){const m=app.querySelector('.main');if(m){const f=m.querySelector('footer');m.innerHTML=mhome()+(f?f.outerHTML:'')}}
+   app.insertAdjacentHTML('afterbegin',mTop());app.insertAdjacentHTML('beforeend',mTabs());
+   const ac=MACC[k]||MACC.home;let tm=document.querySelector('meta[name=theme-color]');if(tm)tm.content='#ffffff';
+  }
+ }catch(e){console.error(e)}
+ return r;
+};
+MQ.addEventListener&&MQ.addEventListener('change',()=>{if(booted)render()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mbell]');if(b){e.preventDefault();openInbox()}});
+
 /* ===== App mode: Supabase sync, login, push (GitHub Pages) ===== */
 const SB_URL='https://ovttlbevvztvnksgudng.supabase.co', SB_KEY='sb_publishable_19aRPWmTNoR37YBooGo4XA_NBsW_G7z';
 const VAPID='BL2KQp0wQ1k4zlMuS-otS9aOG5WZst4vzLVgA-9zpTNCerH39oRVscDxWlv2oTUBqyHuMr_3Q9p5pE2JDficLC8';
