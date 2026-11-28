@@ -1069,7 +1069,7 @@ details.pp[open]>summary::after{transform:rotate(-135deg);top:28px}
 .nb-b{white-space:pre-wrap;font-size:14px;color:#334155;margin-top:4px;line-height:1.55;overflow-wrap:anywhere}.nb-empty{color:#64748B;text-align:center;padding:20px}
 .nb-out{align-self:center;color:#64748B}
 #app-toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:#0F172A;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:1100;max-width:90vw;text-align:center;pointer-events:none}#app-toast.on{opacity:1;transform:translateX(-50%)}
-</style><style id="mobcss">.mtop,.mtab{display:none}
+</style><style id="mobcss">.week .ev.cx{background:#F1F5F9;color:#94A3B8;text-decoration:line-through}.mtop,.mtab{display:none}
 @media(max-width:760px){
  body.is-m{background:#F4F5F9;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
  body.is-m .side{display:none!important}
@@ -1337,7 +1337,7 @@ function seed(){
    goals:[L({name:'קרן חירום',target:30000,cur:12500,monthly:1000}),L({name:'חופשה',target:8000,cur:2400,monthly:300}),L({name:'מחשב חדש',target:6000,cur:1800,monthly:200})]}})
  ]};
 }
-function nextPractice(x){for(let i=0;i<8;i++){const d=addDays(TODAY,i);if(x.practices.some(p=>p.day===wd(d)))return d}return addDays(TODAY,1)}
+function nextPractice(x){for(let i=0;i<8;i++){const d=addDays(TODAY,i);if(practicesOn(x,d).length)return d}return addDays(TODAY,1)}
 const ARRK=['inputs','outputs','tools','tasks','tests','issues','decisions','inbox'];
 function norm(o){
  if(!o||!Array.isArray(o.agents))return null;
@@ -1443,10 +1443,13 @@ function nav(r){
  <div class="sidefoot"><span id="st" class="st" aria-live="polite"></span><button class="ghost sm" data-act="undo">בטל</button></div></aside>`;
 }
 const greet=()=>{const h=new Date().getHours();return h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב'};
+function practicesOn(x,d){const w=wd(d),O=(x.pxo||[]).filter(o=>o.date===d),hasG=(x.games||[]).some(g=>g.date===d);
+ if(O.some(o=>o.act==='cancel'))return O.filter(o=>o.act==='add').map(o=>({...o,one:1}));
+ return [...(x.practices||[]).filter(p=>p.day===w&&!(p.cond==='כן'&&hasG)),...O.filter(o=>o.act==='add').map(o=>({...o,one:1}))];}
 function events(a,days){
  const x=X(a),out=[];
  for(let i=0;i<days;i++){const d=addDays(TODAY,i),w=wd(d);
-  x.practices.filter(p=>p.day===w&&!(p.cond==='כן'&&x.games.some(g=>g.date===d))).forEach(p=>out.push({date:d,time:p.time||'',kind:'אימון',place:p.place||'',dur:p.dur}));
+  practicesOn(x,d).forEach(p=>out.push({date:d,time:p.time||'',kind:p.one?'אימון (חד פעמי)':'אימון',place:p.place||'',dur:p.dur,note:p.note||''}));
   x.games.filter(g=>g.date===d).forEach(g=>out.push({date:d,time:g.time||'',kind:g.ha==='חוץ'?'משחק חוץ':'משחק בית',opp:g.opp,place:g.hall||'',snack:g.snack||'',game:1}))}
  return out.sort((p,q)=>(p.date+p.time).localeCompare(q.date+q.time));
 }
@@ -2002,7 +2005,7 @@ function hResChart(x){
 }
 function hWeek(a){
  const ev=events(a,7);
- return `<section class="panel wide"><div class="hsec-title">${hi('cal')}<h2>השבוע שלי</h2></div><div class="week">${[...Array(7)].map((_,i)=>{const d=addDays(TODAY,i),E=ev.filter(e=>e.date===d);return `<div class="day ${i===0?'today':''}"><span class="dn">${i===0?'היום':wd(d)}</span><span class="dd">${+d.slice(8,10)}</span>${E.map(e=>`<span class="ev ${e.game?'gm':'pr'}">${e.game?'משחק':'אימון'}${e.time?'<br>'+esc(e.time):''}</span>`).join('')}</div>`}).join('')}</div></section>`;
+ return `<section class="panel wide"><div class="hsec-title">${hi('cal')}<h2>השבוע שלי</h2></div><div class="week">${[...Array(7)].map((_,i)=>{const d=addDays(TODAY,i),E=ev.filter(e=>e.date===d);return `<div class="day ${i===0?'today':''}"><span class="dn">${i===0?'היום':wd(d)}</span><span class="dd">${+d.slice(8,10)}</span>${E.map(e=>`<span class="ev ${e.game?'gm':'pr'}">${e.game?'משחק':'אימון'}${e.time?'<br>'+esc(e.time):''}</span>`).join('')}${(X(a).pxo||[]).filter(o=>o.date===d&&o.act==='cancel').map(o=>`<span class="ev cx" title="${esc(o.note||'')}">בוטל</span>`).join('')}</div>`}).join('')}</div></section>`;
 }
 function hToday(a){
  const x=X(a), p=(x.plans||[]).find(z=>z.date===TODAY), ev=events(a,7).filter(e=>!e.game)[0];
@@ -2541,7 +2544,7 @@ const PRW={'גבוהה':3,'בינונית':2,'נמוכה':1};
 function tScore(t){let s=(PRW[t.pri]||2)*10;if(t.due){if(t.due<TODAY)s+=40+Math.min(20,(new Date(TODAY)-new Date(t.due))/864e5);else if(t.due===TODAY)s+=30;else if(t.due<=addDays(TODAY,2))s+=12}return s}
 function tFocus(a){const x=TX(a),O=tOpen(a);if(x.focus.d===TODAY){const L=x.focus.ids.map(id=>x.ttasks.find(t=>t.id===id)).filter(t=>t&&!(t.st!=='הושלם'&&t.due&&t.due>TODAY));if(L.length)return {L,auto:false}}
  return {L:[...O].filter(t=>t.due&&t.due<=TODAY).sort((p,q)=>tScore(q)-tScore(p)).slice(0,3),auto:true}}
-function tEvents(d){const out=[],hA=getA('hoops')||agentOf(D_HOOPS),tA=getA('time')||agentOf(D_TIME),R=tA&&X(tA).routine;if(R&&R.work&&(R.work.days||[]).includes(wd(d)))out.push({time:R.work.from||'',t:`עבודה ${R.work.from}–${R.work.to} · ${(R.work.office||[]).includes(wd(d))?'מהמשרד':'מהבית'}`,k:'brief',c:'#6B3FD4'});if(hA){const x=X(hA),G=(x.games||[]).filter(g=>g.date===d);G.forEach(g=>out.push({time:g.time||'',t:`משחק ${g.ha==='חוץ'?'חוץ':'בית'} מול ${g.opp}`,k:'ball',c:'#EA580C'}));(x.practices||[]).filter(p=>p.day===wd(d)&&!(p.cond==='כן'&&G.length)).forEach(p=>out.push({time:p.time||'',t:`אימון · ${p.place||''}`,k:'ball',c:'#EA580C'}))}
+function tEvents(d){const out=[],hA=getA('hoops')||agentOf(D_HOOPS),tA=getA('time')||agentOf(D_TIME),R=tA&&X(tA).routine;if(R&&R.work&&(R.work.days||[]).includes(wd(d)))out.push({time:R.work.from||'',t:`עבודה ${R.work.from}–${R.work.to} · ${(R.work.office||[]).includes(wd(d))?'מהמשרד':'מהבית'}`,k:'brief',c:'#6B3FD4'});if(hA){const x=X(hA),G=(x.games||[]).filter(g=>g.date===d);G.forEach(g=>out.push({time:g.time||'',t:`משחק ${g.ha==='חוץ'?'חוץ':'בית'} מול ${g.opp}`,k:'ball',c:'#EA580C'}));practicesOn(x,d).forEach(p=>out.push({time:p.time||'',t:`אימון${p.one?' (חד פעמי)':''} · ${p.place||''}`,k:'ball',c:'#EA580C'}))}
  if(d.slice(8)==='12')out.push({time:'19:23',t:'תזכורת: פירוט עו״ש ואשראי לסוכן הכלכלי',k:'coin',c:'#0B8A78'});
  return out.sort((p,q)=>String(p.time).localeCompare(String(q.time)))}
 function tParse(str){let s=' '+str.trim()+' ',due='',time='',pri='בינונית';
