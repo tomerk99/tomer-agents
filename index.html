@@ -1069,7 +1069,46 @@ details.pp[open]>summary::after{transform:rotate(-135deg);top:28px}
 .nb-b{white-space:pre-wrap;font-size:14px;color:#334155;margin-top:4px;line-height:1.55;overflow-wrap:anywhere}.nb-empty{color:#64748B;text-align:center;padding:20px}
 .nb-out{align-self:center;color:#64748B}
 #app-toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:#0F172A;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:1100;max-width:90vw;text-align:center;pointer-events:none}#app-toast.on{opacity:1;transform:translateX(-50%)}
-</style><style id="mobcss">.week .ev.cx{background:#F1F5F9;color:#94A3B8;text-decoration:line-through}.mtop,.mtab{display:none}
+</style><style id="mobcss">
+#tsheet{position:fixed;inset:0;z-index:1200;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#tsheet.on{opacity:1;pointer-events:auto}
+body.ts-lock{overflow:hidden}
+.ts-panel{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#fff;border-radius:26px 26px 0 0;padding:8px 18px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;transform:translateY(24px);transition:transform .22s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(15,23,42,.18)}
+#tsheet.on .ts-panel{transform:none}
+@media(min-width:761px){#tsheet{align-items:center}.ts-panel{border-radius:26px;padding-top:16px}.ts-grab{display:none}}
+.ts-grab{width:42px;height:5px;border-radius:3px;background:#E2E8F0;margin:4px auto 0}
+.ts-top{display:flex;align-items:center;justify-content:space-between}.ts-top h2{margin:0;font-size:19px;font-weight:800;color:#0F172A}
+.ts-x{border:0;background:#F1F5F9;width:38px;height:38px;border-radius:50%;font-size:16px;cursor:pointer;color:#334155}
+.ts-title{width:100%;box-sizing:border-box;border:1.5px solid #E2E8F0;border-radius:16px;padding:12px 14px;font:600 17px/1.45 inherit;color:#0F172A;resize:none;background:#F8FAFC}
+.ts-title:focus{outline:none;border-color:#C2416B;background:#fff;box-shadow:0 0 0 4px rgba(194,65,107,.12)}
+.ts-title.err{border-color:#DC2626}
+.ts-sec{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ts-lab{font-size:13px;font-weight:800;color:#64748B;display:flex;gap:8px;align-items:baseline}.ts-lab span{color:#C2416B;font-weight:700}
+.ts-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ts-chip{position:relative;border:1.5px solid #E2E8F0;background:#fff;color:#334155;border-radius:999px;padding:8px 14px;font:700 14px inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.ts-chip.on{background:#C2416B;border-color:#C2416B;color:#fff}
+.ts-chip.cat.on{background:var(--k);border-color:var(--k)}
+.ts-date input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.ts-row2{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.ts-time{display:flex;gap:6px;align-items:center}
+.ts-time input{height:42px;border:1.5px solid #E2E8F0;border-radius:12px;padding:0 10px;font:700 16px inherit;color:#0F172A;background:#fff;min-width:110px}
+.ts-mini{border:0;background:#F1F5F9;color:#64748B;border-radius:10px;padding:8px 10px;font:700 13px inherit;cursor:pointer}
+.ts-seg{display:flex;gap:4px;background:#F1F5F9;border-radius:14px;padding:4px}
+.ts-seg .ts-chip{flex:1;justify-content:center;border:0;background:transparent;padding:8px 6px;border-radius:10px}
+.ts-seg .ts-chip.on{background:#fff;color:#C2416B;box-shadow:0 1px 4px rgba(15,23,42,.12)}
+.ts-foot{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.ts-save{height:52px;border:0;border-radius:16px;background:#C2416B;color:#fff;font:800 17px inherit;cursor:pointer;box-shadow:0 10px 22px -10px #C2416B}
+.ts-more{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ts-done,.ts-del{height:46px;border-radius:14px;font:700 15px inherit;cursor:pointer;border:1.5px solid #E2E8F0;background:#fff;color:#0F172A}
+.ts-done{color:#047857;border-color:#A7F3D0;background:#ECFDF5}
+.ts-del{color:#DC2626;border-color:#FECACA;background:#FEF2F2}.ts-del.sure{background:#DC2626;color:#fff;border-color:#DC2626}
+.tm-row .tm-b{cursor:pointer}
+.mfab{display:none}
+@media(max-width:760px){
+ .mfab{display:grid;place-items:center;position:fixed;left:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:860;width:58px;height:58px;border-radius:20px;border:0;background:#C2416B;color:#fff;box-shadow:0 12px 26px -10px rgba(194,65,107,.8);cursor:pointer}
+ .ts-row2{grid-template-columns:1fr}
+}
+.week .ev.cx{background:#F1F5F9;color:#94A3B8;text-decoration:line-through}.mtop,.mtab{display:none}
 @media(max-width:760px){
  body.is-m{background:#F4F5F9;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
  body.is-m .side{display:none!important}
@@ -1393,7 +1432,7 @@ function setStatus(){
  if(el)el.textContent={clean:'נשמר',saving:'שומר…',pending:'ממתין לשמירה',local:'נשמר בדפדפן הזה',ro:'לקריאה בלבד',err:'השמירה נכשלה · נשמר בדפדפן הזה'}[saveState]||'';
  const u=$('[data-act=undo]');if(u)u.disabled=!hist.length;
 }
-function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}saveState='pending';clearTimeout(timer);timer=setTimeout(flush,3000);setStatus()}
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}saveState='pending';clearTimeout(timer);timer=setTimeout(flush,1200);setStatus()}
 function flush(force){
  const ae=document.activeElement;
  if(!force&&ae&&/INPUT|TEXTAREA/.test(ae.tagName)&&ae.value&&!ae.readOnly&&!/^(q|tq|dq)$/.test(ae.id)){timer=setTimeout(flush,2500);return}
@@ -2556,7 +2595,7 @@ function tParse(str){let s=' '+str.trim()+' ',due='',time='',pri='בינונית
  else if(/\s(?:עד\s+)?מחרתיים(?=\s)/.test(s)){due=addDays(TODAY,2);s=s.replace(/\s(?:עד\s+)?מחרתיים(?=\s)/,' ')}
  else if(/\s(?:עד\s+)?מחר(?=\s)/.test(s)){due=addDays(TODAY,1);s=s.replace(/\s(?:עד\s+)?מחר(?=\s)/,' ')}
  else if(/\s(?:עד\s+)?היום(?=\s)/.test(s)){due=TODAY;s=s.replace(/\s(?:עד\s+)?היום(?=\s)/,' ')}
- else if(/\s(?:עד\s+)?(?:ה)?שבוע הבא(?=\s)/.test(s)){due=addDays(TODAY,7);s=s.replace(/\s(?:עד\s+)?(?:ה)?שבוע הבא(?=\s)/,' ')}
+ else if(/\s(?:עד\s+|ל?תחילת\s+|ב?סוף\s+|ל?סוף\s+|ב)?(?:ה)?שבוע\s+הבא(?=\s)/.test(s)){const sm=s.match(/\s(?:עד\s+|ל?תחילת\s+|ב?סוף\s+|ל?סוף\s+|ב)?(?:ה)?שבוע\s+הבא(?=\s)/);let nd=addDays(TODAY,1);while(wd(nd)!=='ראשון')nd=addDays(nd,1);due=/סוף/.test(sm[0])?addDays(nd,4):nd;s=s.replace(sm[0],' ')}
  else{const w=s.match(/\s(?:עד\s+)?(?:ב?יום\s+)?(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)(?=\s)/);if(w){due=wd(TODAY)===w[1]?TODAY:nextDow(w[1]);s=s.replace(w[0],' ')}}
  if(/\s(?:דחוף|חשוב)(?=\s)|!/.test(s)){pri='גבוהה';s=s.replace(/\s(?:דחוף|חשוב)(?=\s)/,' ').replace(/!/g,' ')}
  const K=[['כדורסל',/כדורסל|אימון|משחק|שחקנ|הורים|רוטציה|תרגיל/],['עבודה',/עבודה|משרה|קו״ח|קו"ח|ראיון|לקוח|דלויט|מצגת|פגישה|PMO|Oracle|NetSuite/i],['כסף',/כסף|תשלום|חשבון|בנק|מס |מס$|ביטוח|קרן|פנסיה|אשראי|חשבונית/],['בריאות',/רופא|תור|בריאות|שיניים|כושר|חדר כושר|בדיקה/],['בית',/בית|רכב|טסט|קניות|תיקון|מזרן|דירה|כביסה/]];
@@ -2609,6 +2648,87 @@ addEventListener('submit',e=>{const f=e.target.closest&&e.target.closest('form[d
 CFG.ttasks.fields.splice(2,0,{k:'time',l:'שעה',t:'time'});
 
 const __renderT=render;render=function(){const r=__renderT.apply(this,arguments);try{const t=document.querySelector('.tabs [aria-selected=true]');if(t){const p=t.parentElement,tr=t.getBoundingClientRect(),pr=p.getBoundingClientRect();p.scrollBy({left:(tr.left+tr.width/2)-(pr.left+pr.width/2)})}}catch(e){}return r};
+/* ===== Task sheet: edit / move / delete / new (v1) ===== */
+const TS_CATS=['עבודה','בית','כדורסל','כסף','אישי','בריאות'];
+const TS_REP=['חד פעמי','יומי','שבועי','חודשי'];
+const TS_PRI=[['נמוכה','נמוכה'],['בינונית','רגילה'],['גבוהה','חשוב']];
+let tsS=null; /* {aid,id|null,draft} */
+window.__ops=[];
+function tMut(op){window.__ops.push(op);mut(op)}
+function tFind(aid,id){const a=getA(aid);return a?(X(a).ttasks||[]).find(t=>t.id===id):null}
+function tsDates(){const nxtSun=(()=>{for(let i=1;i<=7;i++){const d=addDays(TODAY,i);if(wd(d)==='ראשון')return d}return addDays(TODAY,7)})();
+ return [['היום',TODAY],['מחר',addDays(TODAY,1)],['מחרתיים',addDays(TODAY,2)],['ראשון הבא',nxtSun],['בלי תאריך','']]}
+function tsOpen(aid,id){
+ const t=id?tFind(aid,id):null;
+ tsS={aid,id:t?id:null,del:false,d:t?{t:t.t,due:t.due||'',time:t.time||'',pri:t.pri||'בינונית',cat:t.cat||'אישי',rep:t.rep||'חד פעמי'}:{t:'',due:TODAY,time:'',pri:'בינונית',cat:'אישי',rep:'חד פעמי'}};
+ tsPaint();setTimeout(()=>{const ta=document.querySelector('#tsheet textarea');if(ta&&!id)ta.focus()},60);
+}
+function tsClose(){tsS=null;const o=document.getElementById('tsheet');if(o){o.classList.remove('on');setTimeout(()=>{if(!tsS)o.innerHTML=''},200)}document.body.classList.remove('ts-lock')}
+function tsPaint(){
+ if(!tsS)return;const d=tsS.d,t=tsS.id?tFind(tsS.aid,tsS.id):null;
+ let o=document.getElementById('tsheet');if(!o){o=document.createElement('div');o.id='tsheet';document.body.appendChild(o)}
+ const chip=(grp,val,lab,on)=>`<button type="button" class="ts-chip ${on?'on':''}" data-ts="${grp}" data-v="${esc(val)}">${esc(lab)}</button>`;
+ const dl=d.due?(d.due===TODAY?'היום':relDay(d.due))+' · '+fmt(d.due):'בלי תאריך';
+ o.innerHTML=`<div class="ts-panel" role="dialog" aria-modal="true" aria-label="${t?'עריכת משימה':'משימה חדשה'}">
+  <div class="ts-grab" aria-hidden="true"></div>
+  <div class="ts-top"><h2>${t?'עריכת משימה':'משימה חדשה'}</h2><button class="ts-x" data-ts="close" aria-label="סגירה">✕</button></div>
+  <textarea class="ts-title" rows="2" placeholder="מה צריך לעשות?" aria-label="שם המשימה">${esc(d.t)}</textarea>
+  <div class="ts-sec"><div class="ts-lab">מתי <span>${dl}</span></div>
+   <div class="ts-chips">${tsDates().map(([l,v])=>chip('due',v,l,d.due===v)).join('')}<label class="ts-chip ts-date ${d.due&&!tsDates().some(x=>x[1]===d.due)?'on':''}">📅 תאריך<input type="date" value="${esc(d.due)}" data-ts-in="due" aria-label="בחירת תאריך"></label></div></div>
+  <div class="ts-row2">
+   <div class="ts-sec"><div class="ts-lab">שעה</div><div class="ts-time"><input type="time" value="${esc(d.time)}" data-ts-in="time" aria-label="שעה">${d.time?`<button type="button" class="ts-mini" data-ts="time" data-v="">ללא</button>`:''}</div></div>
+   <div class="ts-sec"><div class="ts-lab">חשיבות</div><div class="ts-seg">${TS_PRI.map(([v,l])=>chip('pri',v,l,d.pri===v)).join('')}</div></div>
+  </div>
+  <div class="ts-sec"><div class="ts-lab">קטגוריה</div><div class="ts-chips">${TS_CATS.map(c=>{const C=tc(c);return `<button type="button" class="ts-chip cat ${d.cat===c?'on':''}" style="--k:${C[1]}" data-ts="cat" data-v="${c}">${ti(C[0],14)} ${c}</button>`}).join('')}</div></div>
+  <div class="ts-sec"><div class="ts-lab">חוזרת</div><div class="ts-seg">${TS_REP.map(r=>chip('rep',r,r,d.rep===r)).join('')}</div></div>
+  <div class="ts-foot">
+   <button type="button" class="ts-save" data-ts="save">${t?'שמירה':'הוספה'}</button>
+   ${t?`<div class="ts-more"><button type="button" class="ts-done" data-ts="done">${t.st==='הושלם'?'↩︎ החזר לפתוחה':'✓ סמן בוצע'}</button><button type="button" class="ts-del ${tsS.del?'sure':''}" data-ts="del">${tsS.del?'לחץ שוב למחיקה סופית':'🗑 מחיקה'}</button></div>`:''}
+  </div></div>`;
+ o.classList.add('on');document.body.classList.add('ts-lock');
+}
+function tsReadTitle(){const ta=document.querySelector('#tsheet .ts-title');if(ta&&tsS)tsS.d.t=ta.value}
+function tsSave(){
+ tsReadTitle();const d={...tsS.d},aid=tsS.aid,id=tsS.id;
+ d.t=(d.t||'').replace(/\s+/g,' ').trim();if(!d.t){const ta=document.querySelector('#tsheet .ts-title');if(ta){ta.classList.add('err');ta.placeholder='צריך לכתוב מה המשימה';ta.focus()}return}
+ if(d.rep!=='חד פעמי'&&!d.due)d.due=TODAY;
+ if(id){tMut(()=>{const t=tFind(aid,id);if(t)Object.assign(t,d)});toastApp('נשמר ✓')}
+ else{const nid=uid();tMut(()=>{const a=getA(aid);if(a&&!X(a).ttasks.some(t=>t.id===nid))X(a).ttasks.push({id:nid,...d,st:'פתוח',doneAt:'',src:''})});toastApp('המשימה נוספה ✓')}
+ tsClose();
+}
+function tsDone(){const aid=tsS.aid,id=tsS.id;tsClose();
+ tMut(()=>{const a=getA(aid),x=X(a),t=tFind(aid,id);if(!t)return;
+  if(t.st==='הושלם'){t.st='פתוח';t.doneAt='';return}
+  if(t.rep&&t.rep!=='חד פעמי'){x.ttasks.push({id:uid(),t:t.t,cat:t.cat,pri:t.pri,rep:'חד פעמי',due:t.due,st:'הושלם',doneAt:TODAY});let dd=t.due||TODAY,g=0;do{dd=t.rep==='יומי'?addDays(dd,1):t.rep==='שבועי'?addDays(dd,7):addMonths(dd,1)}while(dd<=TODAY&&++g<400);t.due=dd}
+  else{t.st='הושלם';t.doneAt=TODAY}});toastApp('סומן ✓')}
+function tsDel(){if(!tsS.del){tsS.del=true;tsReadTitle();tsPaint();return}
+ const aid=tsS.aid,id=tsS.id;tsClose();
+ tMut(()=>{const a=getA(aid);if(!a)return;const x=X(a);x.ttasks=x.ttasks.filter(t=>t.id!==id);if(x.focus&&x.focus.ids)x.focus.ids=x.focus.ids.filter(z=>z!==id)});
+ toastApp('המשימה נמחקה')}
+document.addEventListener('click',e=>{
+ /* open sheet: tap on task text or its dots button */
+ const row=e.target.closest('.tm-row');
+ if(row&&!e.target.closest('#tsheet')){
+  const ed=e.target.closest('[data-act="xedit"]'),body=e.target.closest('.tm-b');
+  if(ed||body){const src=ed||row.querySelector('[data-act="xedit"],[data-act="tdone"],[data-act="tfoc"]');if(src&&src.dataset.id){e.preventDefault();e.stopImmediatePropagation();tsOpen(src.dataset.a,src.dataset.id);return}}
+  const dn=e.target.closest('[data-act="tdone"],[data-act="tsnooze"]');
+  if(dn){e.preventDefault();e.stopImmediatePropagation();const aid=dn.dataset.a,id=dn.dataset.id;
+   if(dn.dataset.act==='tsnooze'){tMut(()=>{const t=tFind(aid,id);if(t)t.due=addDays(TODAY,1)});toastApp('הועבר למחר')}
+   else{tsS={aid,id};tsDone()}return}
+ }
+ const nb=e.target.closest('[data-tnew]');if(nb){e.preventDefault();tsOpen(nb.dataset.tnew||(getA('time')||{}).id,null);return}
+ const b=e.target.closest('[data-ts]');if(!b||!tsS)return;e.preventDefault();
+ const k=b.dataset.ts,v=b.dataset.v;
+ if(k==='close')return tsClose();
+ if(k==='save')return tsSave();
+ if(k==='done')return tsDone();
+ if(k==='del')return tsDel();
+ tsReadTitle();tsS.d[k]=v;tsS.del=false;tsPaint();
+},true);
+document.addEventListener('change',e=>{const i=e.target.closest('[data-ts-in]');if(!i||!tsS)return;tsReadTitle();tsS.d[i.dataset.tsIn]=i.value;tsPaint()});
+document.addEventListener('click',e=>{const o=document.getElementById('tsheet');if(o&&e.target===o)tsClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tsS)tsClose()});
+
 /* ===== Mobile app shell (v1): top bar, bottom tabs, focused home ===== */
 const MQ=window.matchMedia('(max-width:760px)');
 const isM=()=>MQ.matches;
@@ -2637,7 +2757,7 @@ function mTop(){
 }
 function mTabs(){
  const k=mKey();
- return `<nav class="mtab" aria-label="ניווט ראשי">${MTABS.map(([id,l])=>{const a=id!=='home'?getA(id):null,u=a?a.inbox.filter(i=>!i.read).length:0;
+ return `${(k==='home'||k==='time')&&getA('time')?`<button class="mfab" data-tnew="time" aria-label="משימה חדשה">${mic('plus',28,2.4)}</button>`:''}<nav class="mtab" aria-label="ניווט ראשי">${MTABS.map(([id,l])=>{const a=id!=='home'?getA(id):null,u=a?a.inbox.filter(i=>!i.read).length:0;
   return `<a href="#${id==='home'?'home':'agent-'+id}" class="${k===id?'on':''}" style="--acc:${MACC[id]}" ${k===id?'aria-current="page"':''}><span class="mtb-i">${mic(id,23,k===id?2.2:1.9)}${u?'<em></em>':''}</span><span class="mtb-l">${l}</span></a>`}).join('')}</nav>`;
 }
 function mTile(id,stat,sub,warn){
@@ -2729,7 +2849,12 @@ function applyRemote(r){
  return false;
 }
 async function publishState(){
- const {data,error}=await sb.rpc('save_state',{p_data:S,p_base:remoteUpd});
+ let {data,error}=await sb.rpc('save_state',{p_data:S,p_base:remoteUpd});
+ if(error&&/conflict/.test(error.message||'')&&window.__ops&&window.__ops.length){
+  const r=await pullRemote();if(r&&r.data){remoteUpd=+r.updated||0;S=norm(r.data);window.__ops.forEach(f=>{try{f()}catch(e){}});S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();
+   ({data,error}=await sb.rpc('save_state',{p_data:S,p_base:remoteUpd}))}
+ }
+ if(!error)window.__ops=[];
  if(error){
   if(/conflict/.test(error.message||'')){
    const r=await pullRemote();if(applyRemote(r)){render();toastApp('האתר התעדכן מהסוכנים – השינוי האחרון לא נשמר, נסה שוב')}
