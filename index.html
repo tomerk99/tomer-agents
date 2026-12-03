@@ -2674,6 +2674,40 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mic]');if(
  r.onend=()=>{micRec=null;b.classList.remove('rec');box.focus()};
  try{r.start()}catch(x){micRec=null;b.classList.remove('rec')}
 },true);
+
+/* ===== Association auto-sync from the user's own device (best effort; no bypassing) ===== */
+const IB_URL='https://ibasketball.co.il/wp-json/sportspress/v2/events?order=asc&seasons=119888&teams=1500139&per_page=100',IB_TEAM=1500139;
+async function ibSync(force){
+ try{
+  const hA=getA('hoops');if(!hA)return;
+  let last=0;try{last=+localStorage.getItem('ib_last')||0}catch(e){}
+  if(!force&&Date.now()-last<20*60e3)return;
+  try{localStorage.setItem('ib_last',String(Date.now()))}catch(e){}
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),9000);
+  const r=await fetch(IB_URL,{credentials:'omit',signal:ctl.signal,headers:{Accept:'application/json'}});clearTimeout(to);
+  if(!r.ok)return;const A=await r.json();if(!Array.isArray(A))return;
+  const dec=s=>{const d=document.createElement('textarea');d.innerHTML=s||'';return d.value};
+  const ch=[];
+  for(const e of A){
+   const dt=String(e.date||''),d=dt.slice(0,10),t=dt.slice(11,16);if(!d)continue;
+   const title=dec(e.title&&e.title.rendered),parts=title.split(/\s+[—–-]\s+/),opp=(parts.find(p=>!/אזור/.test(p))||'').trim();
+   const teams=e.teams||[],home=teams[0]===IB_TEAM,oi=teams.indexOf(IB_TEAM);
+   let res='';const mr=e.main_results;
+   if(mr&&oi>=0){let a,b;if(Array.isArray(mr)){a=mr[oi];b=mr[1-oi]}else{a=mr[IB_TEAM];b=mr[teams[1-oi]]}
+    if(a!==undefined&&b!==undefined&&a!==''&&b!==''&&!isNaN(+a)&&!isNaN(+b))res=`${+a}–${+b}`}
+   const G=X(hA).games||[];
+   const g=G.find(z=>z.date===d)||G.find(z=>opp&&z.opp&&z.opp.replace(/["״]/g,'')===opp.replace(/["״]/g,'')&&z.ha===(home?'בית':'חוץ'));
+   if(!g)continue;
+   const c={};if(res&&!g.res)c.res=res;if(g.date===d&&t&&t!=='00:00'&&g.time!==t)c.time=t;if(g.date!==d&&!g.res)c.date=d;
+   if(Object.keys(c).length)ch.push({id:g.id,c,opp:g.opp});
+  }
+  const stamp=(()=>{const n=new Date(),p=v=>String(v).padStart(2,'0');return `${p(n.getDate())}.${p(n.getMonth()+1)} ${p(n.getHours())}:${p(n.getMinutes())} · מהאפליקציה`})();
+  if(ch.length){tMut(()=>{const a=getA('hoops');if(!a)return;const x=X(a);ch.forEach(k=>{const g=(x.games||[]).find(z=>z.id===k.id);if(g)Object.assign(g,k.c)});x.lastSync=stamp});
+   const rr=ch.filter(k=>k.c.res);toastApp(rr.length?`עודכן מאתר האיגוד: ${rr.map(k=>k.opp+' '+k.c.res).join(' · ')}`:'הלו״ז עודכן מאתר האיגוד')}
+  else{const a=getA('hoops');if(a&&X(a).lastSync!==stamp)quiet(()=>{X(getA('hoops')).lastSync=stamp})}
+ }catch(e){/* blocked or offline – the computer sync will handle it */}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&typeof booted!=='undefined'&&booted)ibSync()});
 /* ===== Task sheet: edit / move / delete / new (v1) ===== */
 const TS_CATS=['עבודה','בית','כדורסל','כסף','אישי','בריאות'];
 const TS_REP=['חד פעמי','יומי','שבועי','חודשי'];
@@ -2937,7 +2971,7 @@ async function openInbox(keep){
   :`<div class="nb-push"><button class="bt-go" data-nb="on">🔔 הפעל התראות במכשיר הזה</button></div>`;
  let o=document.getElementById('nb');if(!o){o=document.createElement('div');o.id='nb';document.body.appendChild(o)}
  const sc=keep&&o.querySelector('.nb-list')?o.querySelector('.nb-list').scrollTop:0;
- o.innerHTML=`<div class="nb-panel" role="dialog" aria-label="הודעות מהסוכנים"><div class="nb-top"><h2>הודעות מהסוכנים</h2><button class="nb-x" data-nb="x" aria-label="סגירה">✕</button></div>${pushRow}<div class="nb-list">${L}</div><button class="bt-link nb-out" data-nb="out">התנתקות</button><small class="nb-ver">גרסה 9 · ${MIC_OK?"הקלטה זמינה":"אין תמיכה בהקלטה בדפדפן"}</small></div>`;
+ o.innerHTML=`<div class="nb-panel" role="dialog" aria-label="הודעות מהסוכנים"><div class="nb-top"><h2>הודעות מהסוכנים</h2><button class="nb-x" data-nb="x" aria-label="סגירה">✕</button></div>${pushRow}<div class="nb-list">${L}</div><button class="bt-link nb-out" data-nb="out">התנתקות</button><small class="nb-ver">גרסה 10 · ${MIC_OK?"הקלטה זמינה":"אין תמיכה בהקלטה בדפדפן"}</small></div>`;
  o.classList.add('on');if(sc)o.querySelector('.nb-list').scrollTop=sc;
 }
 document.addEventListener('submit',async e=>{const f=e.target.closest('[data-nbf]');if(!f)return;e.preventDefault();
@@ -2972,7 +3006,7 @@ async function afterLogin(){
   art={publish:publishState};artReady=true;
   booted=true;bootMsg('');
   if(localNewer){saveState='pending';flush(true)}else{saveState='clean'}
-  start({});setStatus();paintBell();
+  start({});setStatus();paintBell();setTimeout(()=>ibSync(),1500);
   if(location.hash==='#inbox')openInbox();
  }catch(e){bootMsg(`<div class="bt-card"><h1>אין חיבור</h1><p class="bt-sub">${esc(e.message||String(e))}</p><button class="bt-go" onclick="location.reload()">לנסות שוב</button></div>`)}
 }
