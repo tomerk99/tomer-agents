@@ -2068,7 +2068,8 @@ function hRoster(x){
  return `<section class="panel wide"><div class="sumhead"><div class="hsec-title" style="margin:0">${hi('users')}<h2>הסגל</h2></div><span class="mute sm">${P.length} שחקנים</span></div><div class="roster-wrap mt"><div class="roster">${P.map(p=>{const l=L[p.lvl]||['B','רוטציה'];return `<div class="pcard"><svg class="jer" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6h24l14 9-6 12-6-3v34H18V24l-6 3-6-12Z" fill="${p.lvl==='א'?'#0A3D8F':p.lvl==='ג'?'#9AA9BB':'#5B83C4'}"/><path d="M26 6a6 6 0 0 0 12 0" fill="#fff"/><text x="32" y="44" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="system-ui">${esc(p.num)}</text></svg><div><b>${esc(p.name)}</b><span class="meta">${esc(p.pos||'—')} · יעד ${esc(p.mins||0)}′</span><br><span class="lv ${l[0]}">${l[1]}</span></div></div>`}).join('')}</div></div></section>`;
 }
 function hOppTag(n){const w=hShort(n).split(/\s+/).filter(Boolean);return esc((w[0]||'?').charAt(0)+(w[1]?w[1].charAt(0):'')).replace(/&quot;|"/g,'')}
-function hNext(x){const G=[...x.games].sort((p,q)=>String(p.date+p.time).localeCompare(String(q.date+q.time)));return G.find(z=>z.date>=TODAY)}
+function gOver(z){if(z.res)return true;if(z.date<TODAY)return true;if(z.date>TODAY||!z.time||!/^\d\d:\d\d$/.test(z.time))return false;const n=new Date();return n.getHours()*60+n.getMinutes()>=+z.time.slice(0,2)*60+ +z.time.slice(3,5)+120}
+function hNext(x){const G=[...x.games].sort((p,q)=>String(p.date+p.time).localeCompare(String(q.date+q.time)));return G.find(z=>z.date>=TODAY&&!gOver(z))}
 function hCount(g){const t=new Date(g.date+'T'+(g.time||'18:00')+':00')-Date.now();if(t<=0)return [0,0];const h=Math.floor(t/36e5);return [Math.floor(h/24),h%24]}
 function hHero(a,meta){
  const x=X(a), g=hNext(x), played=x.games.filter(z=>hRes(z)), w=played.filter(z=>{const r=hRes(z);return r.us>r.them}).length, ev=events(a,14).filter(e=>!e.game)[0];
@@ -2936,7 +2937,7 @@ async function openInbox(keep){
   :`<div class="nb-push"><button class="bt-go" data-nb="on">🔔 הפעל התראות במכשיר הזה</button></div>`;
  let o=document.getElementById('nb');if(!o){o=document.createElement('div');o.id='nb';document.body.appendChild(o)}
  const sc=keep&&o.querySelector('.nb-list')?o.querySelector('.nb-list').scrollTop:0;
- o.innerHTML=`<div class="nb-panel" role="dialog" aria-label="הודעות מהסוכנים"><div class="nb-top"><h2>הודעות מהסוכנים</h2><button class="nb-x" data-nb="x" aria-label="סגירה">✕</button></div>${pushRow}<div class="nb-list">${L}</div><button class="bt-link nb-out" data-nb="out">התנתקות</button><small class="nb-ver">גרסה 8 · ${MIC_OK?"הקלטה זמינה":"אין תמיכה בהקלטה בדפדפן"}</small></div>`;
+ o.innerHTML=`<div class="nb-panel" role="dialog" aria-label="הודעות מהסוכנים"><div class="nb-top"><h2>הודעות מהסוכנים</h2><button class="nb-x" data-nb="x" aria-label="סגירה">✕</button></div>${pushRow}<div class="nb-list">${L}</div><button class="bt-link nb-out" data-nb="out">התנתקות</button><small class="nb-ver">גרסה 9 · ${MIC_OK?"הקלטה זמינה":"אין תמיכה בהקלטה בדפדפן"}</small></div>`;
  o.classList.add('on');if(sc)o.querySelector('.nb-list').scrollTop=sc;
 }
 document.addEventListener('submit',async e=>{const f=e.target.closest('[data-nbf]');if(!f)return;e.preventDefault();
