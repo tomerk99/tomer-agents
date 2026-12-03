@@ -1047,7 +1047,11 @@ details.pp[open]>summary::after{transform:rotate(-135deg);top:28px}
 
 
 
-</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F3A8A"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><script src="supabase.js"></script><style id="appcss">.nb-form{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F3A8A"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><script src="supabase.js"></script><style id="appcss">.mic-btn{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:#F1F5F9;color:#334155;display:grid;place-items:center;cursor:pointer}
+.mic-btn.rec{background:#DC2626;color:#fff;animation:micp 1.2s infinite}
+@keyframes micp{0%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}100%{box-shadow:0 0 0 12px rgba(220,38,38,0)}}
+.ts-tw{display:flex;gap:8px;align-items:flex-start}.ts-tw .ts-title{flex:1}
+.nb-form{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
 .nb-form textarea{flex:1;min-height:42px;max-height:160px;resize:none;border:1.5px solid #E2E8F0;border-radius:14px;padding:10px 12px;font:15px/1.4 inherit;background:#F8FAFC;color:#0F172A}
 .nb-form textarea:focus{outline:none;border-color:#1F3A8A;background:#fff}
 .nb-send{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:#1F3A8A;color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -2655,6 +2659,19 @@ addEventListener('submit',e=>{const f=e.target.closest&&e.target.closest('form[d
 CFG.ttasks.fields.splice(2,0,{k:'time',l:'שעה',t:'time'});
 
 const __renderT=render;render=function(){const r=__renderT.apply(this,arguments);try{const t=document.querySelector('.tabs [aria-selected=true]');if(t){const p=t.parentElement,tr=t.getBoundingClientRect(),pr=p.getBoundingClientRect();p.scrollBy({left:(tr.left+tr.width/2)-(pr.left+pr.width/2)})}}catch(e){}return r};
+
+/* ===== Voice input (Web Speech API, he-IL) ===== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const MIC_OK=!!SR;let micRec=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mic]');if(!b)return;e.preventDefault();e.stopPropagation();
+ if(micRec){try{micRec.stop()}catch(x){}return}
+ const box=b.parentElement.querySelector('textarea,input[type=text],input:not([type])');if(!box)return;
+ const base=box.value?box.value.replace(/\s*$/,' '):'';
+ const r=new SR();r.lang='he-IL';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;micRec=r;b.classList.add('rec');
+ r.onresult=ev=>{let t='';for(const res of ev.results)t+=res[0].transcript;box.value=base+t;box.dispatchEvent(new Event('input',{bubbles:true}))};
+ r.onerror=ev=>{toastApp(ev.error==='not-allowed'||ev.error==='service-not-allowed'?'צריך לאשר גישה למיקרופון בהגדרות הדפדפן':'ההקלטה לא הצליחה – נסה שוב')};
+ r.onend=()=>{micRec=null;b.classList.remove('rec');box.focus()};
+ try{r.start()}catch(x){micRec=null;b.classList.remove('rec')}
+},true);
 /* ===== Task sheet: edit / move / delete / new (v1) ===== */
 const TS_CATS=['עבודה','בית','כדורסל','כסף','אישי','בריאות'];
 const TS_REP=['חד פעמי','יומי','שבועי','חודשי'];
@@ -2679,7 +2696,7 @@ function tsPaint(){
  o.innerHTML=`<div class="ts-panel" role="dialog" aria-modal="true" aria-label="${t?'עריכת משימה':'משימה חדשה'}">
   <div class="ts-grab" aria-hidden="true"></div>
   <div class="ts-top"><h2>${t?'עריכת משימה':'משימה חדשה'}</h2><button class="ts-x" data-ts="close" aria-label="סגירה">✕</button></div>
-  <textarea class="ts-title" rows="2" placeholder="מה צריך לעשות?" aria-label="שם המשימה">${esc(d.t)}</textarea>
+  <div class="ts-tw"><textarea class="ts-title" rows="2" placeholder="מה צריך לעשות?" aria-label="שם המשימה">${esc(d.t)}</textarea>${MIC_OK?`<button type="button" class="mic-btn" data-mic aria-label="הקלטה קולית"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>`:""}</div>
   <div class="ts-sec"><div class="ts-lab">מתי <span>${dl}</span></div>
    <div class="ts-chips">${tsDates().map(([l,v])=>chip('due',v,l,d.due===v)).join('')}<label class="ts-chip ts-date ${d.due&&!tsDates().some(x=>x[1]===d.due)?'on':''}">📅 תאריך<input type="date" value="${esc(d.due)}" data-ts-in="due" aria-label="בחירת תאריך"></label></div></div>
   <div class="ts-row2">
@@ -2910,7 +2927,7 @@ async function openInbox(keep){
  const lnk=s=>esc(s||'').replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
  const rep=r=>`<div class="nb-r ${r.status}"><div class="nb-rb"><b>אתה:</b> ${esc(r.body)}</div><div class="nb-rs">${r.status==='pending'?'⏳ ממתין – הסוכן יעבד את התשובה בשעה הקרובה':r.status==='done'?'✅ '+lnk(r.result||'טופל'):'⚠️ '+lnk(r.result||'לא הצלחתי לעבד – כתוב לי בשיחה')}</div></div>`;
  const L=(data||[]).map(n=>`<article class="nb-item" data-nid="${n.id}"><div class="nb-h"><b>${esc(n.title)}</b><time>${fmt(n.created_at)}</time></div><div class="nb-b">${lnk(n.body)}</div>${(byN[n.id]||[]).map(rep).join('')}
-  <form class="nb-form" data-nbf="${n.id}" data-ag="${esc(n.agent||'')}"><textarea name="b" rows="1" placeholder="השב לסוכן… 🎤 אפשר גם בהקלטה" aria-label="תשובה לסוכן"></textarea><button class="nb-send" aria-label="שליחה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button></form></article>`).join('')||'<p class="nb-empty">עוד אין הודעות מהסוכנים. ההודעה הראשונה תגיע בעדכון הבוקר.</p>';
+  <form class="nb-form" data-nbf="${n.id}" data-ag="${esc(n.agent||'')}"><textarea name="b" rows="1" placeholder="השב לסוכן…" aria-label="תשובה לסוכן"></textarea>${MIC_OK?`<button type="button" class="mic-btn" data-mic aria-label="הקלטה קולית"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>`:""}<button class="nb-send" aria-label="שליחה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button></form></article>`).join('')||'<p class="nb-empty">עוד אין הודעות מהסוכנים. ההודעה הראשונה תגיע בעדכון הבוקר.</p>';
  const pushRow=st==='on'?`<div class="nb-push ok">🔔 ההתראות פעילות במכשיר הזה <button class="bt-link" data-nb="test">שלח בדיקה</button></div>`
   :st==='unsupported'?`<div class="nb-push">הדפדפן הזה לא תומך בהתראות. באנדרואיד: Chrome ← ⋮ ← "הוספה למסך הבית".</div>`
   :st==='denied'?`<div class="nb-push">ההתראות חסומות. אפשר לאשר בהגדרות האתר בדפדפן.</div>`
