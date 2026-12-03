@@ -2795,14 +2795,15 @@ function mhome(){
  if(tA){const F=tFocus(tA);focusL=F.L;auto=F.auto;const x=TX(tA);open=x.ttasks.filter(t=>t.st!=='הושלם');late=open.filter(t=>t.due&&t.due<TODAY).length;tmr=open.filter(t=>t.due===addDays(TODAY,1)).length;doneToday=x.ttasks.filter(t=>t.st==='הושלם'&&t.doneAt===TODAY).length}
  const todayOpen=open.filter(t=>t.due&&t.due<=TODAY);
  const ev=hA?events(hA,7):[];
- const nextG=hA?hNext(X(hA)):null;
+ let nextG=hA?hNext(X(hA)):null;{const n=new Date(),nm=n.getHours()*60+n.getMinutes();if(nextG&&nextG.date===TODAY&&nextG.time&&(+nextG.time.slice(0,2)*60+ +nextG.time.slice(3,5)+120)<=nm){nextG=(X(hA).games||[]).filter(g=>g.date>TODAY).sort((p,q)=>(p.date+p.time).localeCompare(q.date+q.time))[0]||null}}
  const dTo=g=>{if(!g)return '';const n=Math.round((new Date(g.date+'T00:00')-new Date(TODAY+'T00:00'))/864e5);return n<=0?'היום':n===1?'מחר':'עוד '+n+' ימים'};
  /* timeline: timed tasks today + hoops events next 3 days */
  const tl=[];
- todayOpen.filter(t=>t.time).forEach(t=>tl.push({d:TODAY,t:t.time,k:'משימה',x:t.t,c:MACC.time}));
- ev.filter(e=>e.date<=addDays(TODAY,2)).forEach(e=>tl.push({d:e.date,t:e.time,k:e.kind,x:e.opp?'מול '+e.opp:(e.place||''),c:MACC.hoops}));
+ const nowM=(()=>{const n=new Date();return n.getHours()*60+n.getMinutes()})(),past=(d,t,ex)=>d<TODAY||(d===TODAY&&t&&/^\d\d:\d\d$/.test(t)&&(+t.slice(0,2)*60+ +t.slice(3,5)+(ex||0))<=nowM);
+ todayOpen.filter(t=>t.time&&!past(TODAY,t.time,0)).forEach(t=>tl.push({d:TODAY,t:t.time,k:'משימה',x:t.t,c:MACC.time}));
+ ev.filter(e=>e.date<=addDays(TODAY,2)&&!past(e.date,e.time,e.game?120:(+e.dur||90))).forEach(e=>tl.push({d:e.date,t:e.time,k:e.kind,x:e.opp?'מול '+e.opp:(e.place||''),c:MACC.hoops}));
  tl.sort((p,q)=>(p.d+p.t).localeCompare(q.d+q.t));
- const sum=todayOpen.length?`${todayOpen.length} משימות להיום${late?` · ${late} באיחור`:''}`:doneToday?`סגרת היום ${doneToday} – כל הכבוד`:'אין משימות פתוחות להיום';
+ const sum=todayOpen.length?`${todayOpen.length===1?'משימה אחת':todayOpen.length+' משימות'} להיום${late?` · ${late} באיחור`:''}`:doneToday?`סגרת היום ${doneToday} – כל הכבוד`:'אין משימות פתוחות להיום';
  /* stats */
  const cx=cA?X(cA):null,newJobs=cA?cA.inbox.filter(i=>i.kind==='משרה'&&!i.read).length:0,track=cA?activeJobs(cA).length:0,top5=cA?cA.inbox.filter(i=>i.kind==='משרה'&&!i.read&&String(i.fit)==='5').length:0;
  const mx=mA?MX(mA):null,flags=mx?mx.flags.filter(f=>f.st==='פתוח').length:0,tips=mx?mx.tips.filter(t=>t.st==='חדש').length:0;
@@ -2935,7 +2936,7 @@ async function openInbox(keep){
   :`<div class="nb-push"><button class="bt-go" data-nb="on">🔔 הפעל התראות במכשיר הזה</button></div>`;
  let o=document.getElementById('nb');if(!o){o=document.createElement('div');o.id='nb';document.body.appendChild(o)}
  const sc=keep&&o.querySelector('.nb-list')?o.querySelector('.nb-list').scrollTop:0;
- o.innerHTML=`<div class="nb-panel" role="dialog" aria-label="הודעות מהסוכנים"><div class="nb-top"><h2>הודעות מהסוכנים</h2><button class="nb-x" data-nb="x" aria-label="סגירה">✕</button></div>${pushRow}<div class="nb-list">${L}</div><button class="bt-link nb-out" data-nb="out">התנתקות</button><small class="nb-ver">גרסה 7 · ${MIC_OK?"הקלטה זמינה":"אין תמיכה בהקלטה בדפדפן"}</small></div>`;
+ o.innerHTML=`<div class="nb-panel" role="dialog" aria-label="הודעות מהסוכנים"><div class="nb-top"><h2>הודעות מהסוכנים</h2><button class="nb-x" data-nb="x" aria-label="סגירה">✕</button></div>${pushRow}<div class="nb-list">${L}</div><button class="bt-link nb-out" data-nb="out">התנתקות</button><small class="nb-ver">גרסה 8 · ${MIC_OK?"הקלטה זמינה":"אין תמיכה בהקלטה בדפדפן"}</small></div>`;
  o.classList.add('on');if(sc)o.querySelector('.nb-list').scrollTop=sc;
 }
 document.addEventListener('submit',async e=>{const f=e.target.closest('[data-nbf]');if(!f)return;e.preventDefault();
